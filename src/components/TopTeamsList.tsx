@@ -57,13 +57,13 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
   return (
     <div className="flex flex-col gap-6 select-none font-sans max-w-4xl mx-auto w-full">
       {/* Top Banner & Controls */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#17002e] via-[#090a36] to-[#010c2a] border border-blue-500/20 p-5 md:p-6 shadow-2xl">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#17002e] via-[#090a36] to-[#010c2a] border border-blue-500/20 p-4 sm:p-5 md:p-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-3 sm:gap-3.5">
             {/* Liga 1 Geometric Emblem */}
-            <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-600 via-purple-600 to-blue-600 p-[2px] shadow-lg shadow-purple-950/60 flex items-center justify-center flex-shrink-0">
-              <div className="w-full h-full rounded-2xl bg-[#090b2c] flex items-center justify-center">
-                <Trophy className="w-6 h-6 text-amber-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" />
+            <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-fuchsia-600 via-purple-600 to-blue-600 p-[2px] shadow-lg shadow-purple-950/60 flex items-center justify-center flex-shrink-0">
+              <div className="w-full h-full rounded-xl sm:rounded-2xl bg-[#090b2c] flex items-center justify-center">
+                <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" />
               </div>
             </div>
 
@@ -71,11 +71,11 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
               <div className="flex items-center gap-2">
                 <span className="text-emerald-400 text-xs font-black">▲</span>
                 <span className="text-rose-400 text-xs font-black">▼</span>
-                <span className="text-xs font-bold tracking-wider text-slate-300 uppercase">
+                <span className="text-[10px] sm:text-xs font-bold tracking-wider text-slate-300 uppercase">
                   Valores de Mercado Oficiales • Liga 1 Apertura {currentYear}
                 </span>
               </div>
-              <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight uppercase leading-none mt-1">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight uppercase leading-none mt-1">
                 Equipos Más Valiosos de la Liga 1
               </h1>
             </div>
@@ -140,7 +140,7 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
 
       {/* Main Broadcast Graphic Card Container (Matching Reference Image) */}
       <div
-        className="relative overflow-hidden rounded-3xl p-6 md:p-8 border border-blue-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] w-full"
+        className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-3 sm:p-6 md:p-8 border border-blue-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] w-full"
         style={{
           background:
             'linear-gradient(135deg, #1b003a 0%, #11053b 25%, #05144d 60%, #000d2b 100%)',
@@ -150,9 +150,9 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
         <div className="absolute top-0 left-0 w-96 h-96 bg-fuchsia-600/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-sky-500/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col gap-4">
+        <div className="relative z-10 flex flex-col gap-3 sm:gap-4">
           {/* Header Titles (Exactly matching photo) */}
-          <div className="mb-2">
+          <div className="mb-1 sm:mb-2">
             <div className="flex items-center gap-2 mb-1.5">
               {/* Liga 1 Badge Hexagon */}
               <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-gradient-to-r from-fuchsia-600 to-purple-600 text-[11px] font-black tracking-widest text-white uppercase shadow">
@@ -164,22 +164,22 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
               </div>
             </div>
 
-            <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight uppercase leading-none font-sans drop-shadow-md">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight uppercase leading-none font-sans drop-shadow-md">
               CLUBES MÁS VALIOSOS
             </h2>
-            <h3 className="text-lg md:text-2xl font-black text-sky-400 tracking-wider uppercase leading-snug font-sans mt-0.5">
+            <h3 className="text-base sm:text-lg md:text-2xl font-black text-sky-400 tracking-wider uppercase leading-snug font-sans mt-0.5">
               DE LA LIGA 1
             </h3>
           </div>
 
           {/* Column Label above values */}
-          <div className="flex items-center justify-between px-4 pb-1 text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
+          <div className="flex items-center justify-between px-2 sm:px-4 pb-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider sm:tracking-widest text-slate-400">
             <span>POSICIÓN & CLUB</span>
             <span className="text-right">VALOR DE MERCADO</span>
           </div>
 
           {/* Club List Rows */}
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2 sm:gap-2.5">
             {displayedItems.map((item) => {
               const isRankOne = item.rank === 1;
               const isHovered = hoveredClubRank === item.rank;
@@ -192,7 +192,7 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
                   onClick={() => {
                     if (item.team) onSelectTeamForRoster(item.team);
                   }}
-                  className={`group relative flex items-center justify-between px-3 md:px-5 py-3 rounded-2xl transition-all duration-200 cursor-pointer ${
+                  className={`group relative flex items-center justify-between px-2 sm:px-3 md:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-all duration-200 cursor-pointer ${
                     isRankOne
                       ? 'bg-gradient-to-r from-[#0062ff] via-[#0052e0] to-[#0041bf] border-2 border-[#00d0ff] shadow-[0_4px_25px_rgba(0,132,255,0.45)] transform hover:scale-[1.01]'
                       : isHovered
@@ -201,10 +201,10 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
                   }`}
                 >
                   {/* Left Section: Rank + TeamKitSquare3D + Team Name & Delta */}
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
                     {/* Rank Badge Box */}
                     <div
-                      className={`w-8 h-8 md:w-9 md:h-9 rounded-xl flex items-center justify-center font-black text-sm md:text-base flex-shrink-0 shadow-md ${
+                      className={`w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-lg sm:rounded-xl flex items-center justify-center font-black text-xs sm:text-sm md:text-base flex-shrink-0 shadow-md ${
                         isRankOne
                           ? 'bg-[#0088ff] text-white border border-white/40'
                           : 'bg-black/40 text-white border border-white/10'
@@ -223,12 +223,12 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
                     />
 
                     {/* Name & Variation Delta */}
-                    <div className="min-w-0 flex flex-col justify-center">
-                      <span className="text-sm md:text-base font-black tracking-wide text-white uppercase truncate group-hover:text-amber-200 transition">
+                    <div className="min-w-0 flex-1 flex flex-col justify-center">
+                      <span className="text-xs sm:text-sm md:text-base font-black tracking-tight sm:tracking-wide text-white uppercase leading-tight break-words sm:truncate group-hover:text-amber-200 transition">
                         {item.displayName}
                       </span>
 
-                      <div className="flex items-center gap-2 text-[11px] font-bold">
+                      <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-bold">
                         {/* Delta text */}
                         <span
                           className={
@@ -251,44 +251,44 @@ export const TopTeamsList: React.FC<TopTeamsListProps> = ({
                   </div>
 
                   {/* Right Section: Trend Arrow + Market Value Pill */}
-                  <div className="flex items-center gap-3 md:gap-4 flex-shrink-0 pl-2">
+                  <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4 flex-shrink-0 pl-1.5 sm:pl-2">
                     {/* Trend Triangle Arrow */}
-                    <div className="w-5 flex items-center justify-center flex-shrink-0">
+                    <div className="w-3.5 sm:w-5 flex items-center justify-center flex-shrink-0">
                       {item.trend === 'up' && (
-                        <span className="text-[#00E676] text-base md:text-lg font-black filter drop-shadow-[0_0_6px_rgba(0,230,118,0.7)] animate-pulse">
+                        <span className="text-[#00E676] text-xs sm:text-base md:text-lg font-black filter drop-shadow-[0_0_6px_rgba(0,230,118,0.7)] animate-pulse">
                           ▲
                         </span>
                       )}
                       {item.trend === 'down' && (
-                        <span className="text-[#FF3366] text-base md:text-lg font-black filter drop-shadow-[0_0_6px_rgba(255,51,102,0.7)]">
+                        <span className="text-[#FF3366] text-xs sm:text-base md:text-lg font-black filter drop-shadow-[0_0_6px_rgba(255,51,102,0.7)]">
                           ▼
                         </span>
                       )}
                       {item.trend === 'neutral' && (
-                        <span className="text-slate-400 text-sm font-black">
+                        <span className="text-slate-400 text-[10px] sm:text-sm font-black">
                           ➖
                         </span>
                       )}
                     </div>
 
                     {/* Market Value Pill */}
-                    <div className="text-right min-w-[75px] md:min-w-[95px]">
+                    <div className="text-right min-w-fit sm:min-w-[75px] md:min-w-[95px]">
                       {currencyMode === 'EUR' && (
-                        <span className="text-base md:text-xl font-black text-white tracking-tight drop-shadow-sm block">
+                        <span className="text-sm sm:text-base md:text-xl font-black text-white tracking-tight drop-shadow-sm block whitespace-nowrap">
                           {item.shortDisplayEur}
                         </span>
                       )}
                       {currencyMode === 'USD' && (
-                        <span className="text-base md:text-xl font-black text-emerald-300 tracking-tight drop-shadow-sm block">
+                        <span className="text-sm sm:text-base md:text-xl font-black text-emerald-300 tracking-tight drop-shadow-sm block whitespace-nowrap">
                           {item.shortDisplayUSD}
                         </span>
                       )}
                       {currencyMode === 'DUAL' && (
                         <div className="flex flex-col items-end leading-tight">
-                          <span className="text-sm md:text-base font-black text-white">
+                          <span className="text-xs sm:text-sm md:text-base font-black text-white whitespace-nowrap">
                             {item.shortDisplayEur}
                           </span>
-                          <span className="text-[11px] font-bold text-emerald-300">
+                          <span className="text-[10px] sm:text-[11px] font-bold text-emerald-300 whitespace-nowrap">
                             {item.shortDisplayUSD}
                           </span>
                         </div>

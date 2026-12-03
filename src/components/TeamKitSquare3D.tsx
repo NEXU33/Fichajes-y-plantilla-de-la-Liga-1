@@ -79,9 +79,27 @@ export const TeamKitSquare3D: React.FC<TeamKitSquare3DProps> = ({
   const contrastShorts = getContrastColor(safeShorts);
 
   const sizeMap = {
-    sm: { box: 'w-12 h-12', rounded: 'rounded-xl', icon: 14, text: 'text-[10px]' },
-    md: { box: 'w-14 h-14', rounded: 'rounded-2xl', icon: 18, text: 'text-xs' },
-    lg: { box: 'w-16 h-16', rounded: 'rounded-2xl', icon: 22, text: 'text-sm' },
+    sm: {
+      box: 'w-8 h-8 sm:w-12 sm:h-12',
+      rounded: 'rounded-lg sm:rounded-xl',
+      iconClass: 'w-2.5 h-2.5 sm:w-[14px] sm:h-[14px]',
+      shortsIconClass: 'w-2 h-2 sm:w-[12px] sm:h-[12px]',
+      text: 'text-[8px] sm:text-[10px]',
+    },
+    md: {
+      box: 'w-14 h-14',
+      rounded: 'rounded-2xl',
+      iconClass: 'w-[18px] h-[18px]',
+      shortsIconClass: 'w-[15px] h-[15px]',
+      text: 'text-xs',
+    },
+    lg: {
+      box: 'w-16 h-16',
+      rounded: 'rounded-2xl',
+      iconClass: 'w-[22px] h-[22px]',
+      shortsIconClass: 'w-[19px] h-[19px]',
+      text: 'text-sm',
+    },
   };
 
   const dim = sizeMap[size] || sizeMap.md;
@@ -121,7 +139,7 @@ export const TeamKitSquare3D: React.FC<TeamKitSquare3DProps> = ({
         >
           {/* Top Collar Border Band */}
           <div
-            className="absolute top-0 left-0 right-0 h-1.5 z-20 pointer-events-none"
+            className="absolute top-0 left-0 right-0 h-1 sm:h-1.5 z-20 pointer-events-none"
             style={{
               backgroundColor: kitConfig.collarColor,
               boxShadow: '0 1px 2px rgba(0,0,0,0.4)',
@@ -130,11 +148,11 @@ export const TeamKitSquare3D: React.FC<TeamKitSquare3DProps> = ({
 
           {/* Sleeve Cuff Accent Borders on Lateral Edges */}
           <div
-            className="absolute top-1/4 bottom-1/4 left-0 w-1 rounded-r z-20 pointer-events-none"
+            className="absolute top-1/4 bottom-1/4 left-0 w-0.5 sm:w-1 rounded-r z-20 pointer-events-none"
             style={{ backgroundColor: kitConfig.cuffColor }}
           />
           <div
-            className="absolute top-1/4 bottom-1/4 right-0 w-1 rounded-l z-20 pointer-events-none"
+            className="absolute top-1/4 bottom-1/4 right-0 w-0.5 sm:w-1 rounded-l z-20 pointer-events-none"
             style={{ backgroundColor: kitConfig.cuffColor }}
           />
 
@@ -193,12 +211,10 @@ export const TeamKitSquare3D: React.FC<TeamKitSquare3DProps> = ({
             viewBox="0 0 24 24"
             fill={contrastJersey}
             style={{
-              width: dim.icon,
-              height: dim.icon,
               filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.6))',
               opacity: 0.95,
             }}
-            className="relative z-10 transform group-hover:scale-110 transition-transform"
+            className={`${dim.iconClass} relative z-10 transform group-hover:scale-110 transition-transform`}
           >
             <path d="M8 2a2 2 0 0 0-2 2v1.27c-1.3.43-2.3 1.5-2.73 2.87L2.1 11.8a1 1 0 0 0 1.25 1.25l2.65-.8V20a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7.75l2.65.8a1 1 0 0 0 1.25-1.25l-1.17-3.66c-.43-1.37-1.43-2.44-2.73-2.87V4a2 2 0 0 0-2-2h-8zm2 2h4a2 2 0 0 1-4 0z" />
           </svg>
@@ -228,12 +244,10 @@ export const TeamKitSquare3D: React.FC<TeamKitSquare3DProps> = ({
             viewBox="0 0 24 24"
             fill={contrastShorts}
             style={{
-              width: dim.icon * 0.85,
-              height: dim.icon * 0.85,
               filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.4))',
               opacity: 0.9,
             }}
-            className="transform group-hover:scale-105 transition-transform"
+            className={`${dim.shortsIconClass} transform group-hover:scale-105 transition-transform`}
           >
             {/* Stylized Shorts Shape */}
             <path d="M6 3h12a1 1 0 0 1 1 1v10a1 1 0 0 1-.8 1l-4.2-1.5-2 3.5a1 1 0 0 1-1.74 0l-2-3.5L5.8 15A1 1 0 0 1 5 14V4a1 1 0 0 1 1-1z" />

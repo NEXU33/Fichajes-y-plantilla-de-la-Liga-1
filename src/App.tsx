@@ -255,7 +255,7 @@ export function App() {
       </header>
 
       {/* Main Content Area */}
-      <main className="max-w-7xl mx-auto w-full p-4 lg:p-8 flex-1">
+      <main className="max-w-7xl mx-auto w-full px-2 py-3 sm:p-4 lg:p-8 flex-1">
         {loading ? (
           <div className="py-32 flex flex-col items-center justify-center gap-4 text-slate-400">
             <div className="w-10 h-10 border-4 border-red-500 border-t-transparent rounded-full animate-spin" />
